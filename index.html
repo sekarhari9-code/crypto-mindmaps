@@ -1,0 +1,1563 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cryptography – Structured Mind Map Collection</title>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --bg: #f1f5f9;
+            --surface: #ffffff;
+            --text-main: #0f172a;
+            --text-muted: #475569;
+            --border: #cbd5e1;
+            
+            /* Accents */
+            --accent-1: #d97706; /* Amber */
+            --accent-2: #2563eb; /* Deep Blue */
+            --accent-3: #10b981; /* Emerald Green */
+            --accent-4: #7c3aed; /* Royal Purple */
+            --accent-5: #e11d48; /* Rose */
+            --accent-6: #4f46e5; /* Indigo */
+            --accent-7: #0d9488; /* Teal */
+            --accent-8: #ea580c; /* Orange */
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg);
+            color: var(--text-main);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 2rem 0;
+        }
+
+        .print-btn {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: var(--text-main);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            z-index: 1000;
+            transition: background 0.2s;
+        }
+
+        .print-btn:hover {
+            background: #334155;
+        }
+
+        .a4-container {
+            width: 210mm;
+            min-height: 297mm;
+            background: var(--surface);
+            margin-bottom: 2rem;
+            padding: 15mm;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            position: relative;
+            page-break-after: always;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .page-header {
+            text-align: center;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 3px solid;
+        }
+
+        .page-title {
+            font-size: 26px;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            margin-bottom: 5px;
+        }
+
+        .page-subtitle {
+            font-size: 13px;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            font-weight: 500;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            flex-grow: 1;
+            table-layout: fixed;
+        }
+
+        th {
+            color: white;
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 11px;
+            letter-spacing: 1px;
+            padding: 12px 8px;
+            border: 1px solid rgba(0,0,0,0.1);
+        }
+
+        td {
+            border: 1px solid var(--border);
+            padding: 10px 12px;
+            font-size: 11.5px;
+            line-height: 1.5;
+            vertical-align: middle;
+        }
+
+        tr {
+            page-break-inside: avoid;
+        }
+
+        /* Column Widths */
+        th:nth-child(1) { width: 14%; }
+        th:nth-child(2) { width: 16%; }
+        th:nth-child(3) { width: 18%; }
+        th:nth-child(4) { width: 22%; }
+        th:nth-child(5) { width: 30%; }
+
+        .cat-cell {
+            font-weight: 700;
+            text-align: center;
+            font-size: 13px;
+            background: #f8fafc;
+        }
+
+        .cat-icon {
+            display: block;
+            font-size: 20px;
+            margin-bottom: 8px;
+            opacity: 0.8;
+        }
+
+        .subcat-cell {
+            font-weight: 600;
+            background: #fcfcfd;
+            color: #334155;
+        }
+
+        .concept-cell {
+            font-weight: 600;
+            color: var(--text-main);
+        }
+
+        .tech-cell {
+            font-family: 'Fira Code', monospace;
+            font-size: 10.5px;
+            color: #1e293b;
+            background: #f1f5f9;
+            padding: 4px 6px;
+            border-radius: 4px;
+            display: inline-block;
+        }
+
+        .notes-cell {
+            color: var(--text-muted);
+        }
+
+        ul.compact {
+            margin: 0;
+            padding-left: 16px;
+        }
+
+        ul.compact li {
+            margin-bottom: 3px;
+        }
+
+        ul.compact li:last-child {
+            margin-bottom: 0;
+        }
+
+        .footer {
+            margin-top: 20px;
+            display: flex;
+            justify-content: space-between;
+            font-size: 10px;
+            color: var(--text-muted);
+            border-top: 1px solid var(--border);
+            padding-top: 8px;
+            font-weight: 500;
+        }
+
+        /* Accent Configurations */
+        .page-1 .page-header { border-color: var(--accent-1); }
+        .page-1 .page-title { color: var(--accent-1); }
+        .page-1 th { background-color: var(--accent-1); }
+        .page-1 .cat-icon { color: var(--accent-1); }
+
+        .page-2 .page-header { border-color: var(--accent-2); }
+        .page-2 .page-title { color: var(--accent-2); }
+        .page-2 th { background-color: var(--accent-2); }
+        .page-2 .cat-icon { color: var(--accent-2); }
+
+        .page-3 .page-header { border-color: var(--accent-3); }
+        .page-3 .page-title { color: var(--accent-3); }
+        .page-3 th { background-color: var(--accent-3); }
+        .page-3 .cat-icon { color: var(--accent-3); }
+
+        .page-4 .page-header { border-color: var(--accent-4); }
+        .page-4 .page-title { color: var(--accent-4); }
+        .page-4 th { background-color: var(--accent-4); }
+        .page-4 .cat-icon { color: var(--accent-4); }
+
+        .page-5 .page-header { border-color: var(--accent-5); }
+        .page-5 .page-title { color: var(--accent-5); }
+        .page-5 th { background-color: var(--accent-5); }
+        .page-5 .cat-icon { color: var(--accent-5); }
+
+        .page-6 .page-header { border-color: var(--accent-6); }
+        .page-6 .page-title { color: var(--accent-6); }
+        .page-6 th { background-color: var(--accent-6); }
+        .page-6 .cat-icon { color: var(--accent-6); }
+
+        .page-7 .page-header { border-color: var(--accent-7); }
+        .page-7 .page-title { color: var(--accent-7); }
+        .page-7 th { background-color: var(--accent-7); }
+        .page-7 .cat-icon { color: var(--accent-7); }
+
+        .page-8 .page-header { border-color: var(--accent-8); }
+        .page-8 .page-title { color: var(--accent-8); }
+        .page-8 th { background-color: var(--accent-8); }
+        .page-8 .cat-icon { color: var(--accent-8); }
+
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+            .print-btn {
+                display: none;
+            }
+            .a4-container {
+                margin: 0;
+                box-shadow: none;
+                page-break-after: always;
+            }
+            * {
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <button onclick="window.print()" class="print-btn"><i class="fas fa-print"></i> Download / Print PDF</button>
+
+    <!-- PAGE 1: Classical Cryptography -->
+    <div class="a4-container page-1">
+        <div class="page-header">
+            <h1 class="page-title">1. Classical Cryptography</h1>
+            <div class="page-subtitle">Historical Foundations & Pre-Computational Algorithms</div>
+        </div>
+        <table>
+            <thead>
+                <tr>
+                    <th>Core Category</th>
+                    <th>Subcategory</th>
+                    <th>Concept</th>
+                    <th>Sub-Concept / Technique</th>
+                    <th>Key Notes / Keywords</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td rowspan="6" class="cat-cell"><i class="fas fa-font cat-icon"></i>Substitution Ciphers</td>
+                    <td rowspan="3" class="subcat-cell">Monoalphabetic</td>
+                    <td class="concept-cell">Caesar Cipher</td>
+                    <td><span class="tech-cell">Shift +k (Modulo 26)</span></td>
+                    <td class="notes-cell">
+                        <ul class="compact">
+                            <li>Fixed shift of alphabet (e.g., k=3)</li>
+                            <li>Trivially broken via brute force ($26$ keys)</li>
+                        </ul>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="concept-cell">Affine Cipher</td>
+                    <td><span class="tech-cell">E(x) = (ax + b) mod m</span></td>
+                    <td class="notes-cell">
+                        <ul class="compact">
+                            <li>Combines multiplication & addition</li>
+                            <li>Requires $\gcd(a,m)=1$ for decryption</li>
+                        </ul>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="concept-cell">Playfair Cipher</td>
+                    <td><span class="tech-cell">5x5 Grid Substitution</span></td>
+                    <td class="notes-cell">
+                        <ul class="compact">
+                            <li>First practical digraph (bigram) cipher</li>
+                            <li>Flattens frequency distribution</li>
+                        </ul>
+                    </td>
+                </tr>
+                <tr>
+                    <td rowspan="3" class="subcat-cell">Polyalphabetic</td>
+                    <td class="concept-cell">Vigenère Cipher</td>
+                    <td><span class="tech-cell">Tabula Recta / Repeating Key</span></td>
+                    <td class="notes-cell">
+                        <ul class="compact">
+                            <li>Uses multiple shifted alphabets</li>
+                            <li>Vulnerable to Kasiski examination</li>
+                        </ul>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="concept-cell">Vernam (OTP)</td>
+                    <td><span class="tech-cell">Key Length == Plaintext Length</span></td>
+                    <td class="notes-cell">
+                        <ul class="compact">
+                            <li>Only cipher with <strong>Perfect Secrecy</strong></li>
+                            <li>Key must be truly random & used once</li>
+                        </ul>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="concept-cell">Enigma Machine</td>
+                    <td><span class="tech-cell">Electromechanical Rotor System</span></td>
+                    <td class="notes-cell">
+                        <ul class="compact">
+                            <li>Dynamic polyalphabetic stream</li>
+                            <li>Broken by Polish Bureau & Turing (WWII)</li>
+                        </ul>
+                    </td>
+                </tr>
+                <tr>
+                    <td rowspan="4" class="cat-cell"><i class="fas fa-random cat-icon"></i>Transposition Ciphers</td>
+                    <td rowspan="2" class="subcat-cell">Route Ciphers</td>
+                    <td class="concept-cell">Rail Fence</td>
+                    <td><span class="tech-cell">Zig-Zag Diagonal Pattern</span></td>
+                    <td class="notes-cell">
+                        <ul class="compact">
+                            <li>Plaintext written diagonally, read in rows</li>
+                            <li>Security depends on 'depth' parameter</li>
+                        </ul>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="concept-cell">Matrix Permutation</td>
+                    <td><span class="tech-cell">Grid-based Routing</span></td>
+                    <td class="notes-cell">
+                        <ul class="compact">
+                            <li>Read via specific path (spiral, reverse)</li>
+                        </ul>
+                    </td>
+                </tr>
+                <tr>
+                    <td rowspan="2" class="subcat-cell">Columnar Ciphers</td>
+                    <td class="concept-cell">Single Columnar</td>
+                    <td><span class="tech-cell">Key-Based Column Sorting</span></td>
+                    <td class="notes-cell">
+                        <ul class="compact">
+                            <li>Keyword alphabetical order dictates reading</li>
+                            <li>Vulnerable to anagramming attacks</li>
+                        </ul>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="concept-cell">Double Columnar</td>
+                    <td><span class="tech-cell">Iterated Transposition</span></td>
+                    <td class="notes-cell">
+                        <ul class="compact">
+                            <li>Applies single columnar twice</li>
+                            <li>Significantly increases diffusion</li>
+                        </ul>
+                    </td>
+                </tr>
+                <tr>
+                    <td rowspan="3" class="cat-cell"><i class="fas fa-eye-slash cat-icon"></i>Steganography</td>
+                    <td class="subcat-cell">Physical</td>
+                    <td class="concept-cell">Historical Methods</td>
+                    <td><span class="tech-cell">Invisible Ink / Microdots</span></td>
+                    <td class="notes-cell">
+                        <ul class="compact">
+                            <li>Hides <i>existence</i> of the message</li>
+                            <li>Relies on security through obscurity</li>
+                        </ul>
+                    </td>
+                </tr>
+                <tr>
+                    <td rowspan="2" class="subcat-cell">Digital Text</td>
+                    <td class="concept-cell">Null Ciphers</td>
+                    <td><span class="tech-cell">Covert Text Hiding</span></td>
+                    <td class="notes-cell">
+                        <ul class="compact">
+                            <li>Message hidden in plain text (e.g., nth letter)</li>
+                        </ul>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="concept-cell">Acrostics</td>
+                    <td><span class="tech-cell">First-Letter Extraction</span></td>
+                    <td class="notes-cell">
+                        <ul class="compact">
+                            <li>Used historically for hidden signatures</li>
+                        </ul>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+        <div class="footer">
+            <span>Cryptography Structured Mind Map Collection</span>
+            <span>Page 1 of 8</span>
+        </div>
+    </div>
+
+    <!-- PAGE 2: Modern Cryptography -->
+    <div class="a4-container page-2">
+        <div class="page-header">
+            <h1 class="page-title">2. Modern Cryptography</h1>
+            <div class="page-subtitle">Symmetric & Asymmetric Computational Algorithms</div>
+        </div>
+        <table>
+            <thead>
+                <tr>
+                    <th>Core Category</th>
+                    <th>Subcategory</th>
+                    <th>Concept</th>
+                    <th>Sub-Concept / Technique</th>
+                    <th>Key Notes / Keywords</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td rowspan="7" class="cat-cell"><i class="fas fa-key cat-icon"></i>Symmetric-Key<br>(Secret Key)</td>
+                    <td rowspan="4" class="subcat-cell">Block Ciphers</td>
+                    <td class="concept-cell">DES / 3DES</td>
+                    <td><span class="tech-cell">Feistel Network (64-bit block)</span></td>
+                    <td class="notes-cell">
+                        <ul class="compact">
+                            <li>DES: 56-bit key (Broken via Brute Force)</li>
+                            <li>3DES: Applies DES 3x (Phased out)</li>
+                        </ul>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="concept-cell">AES (Rijndael)</td>
+                    <td><span class="tech-cell">SPN (128-bit block)</span></td>
+                    <td class="notes-cell">
+                        <ul class="compact">
+                            <li>Keys: 128, 192, 256 bits</li>
+                            <li>Current global standard (NIST FIPS 197)</li>
+                        </ul>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="concept-cell">Blowfish</td>
+                    <td><span class="tech-cell">Variable-Length Key Feistel</span></td>
+                    <td class="notes-cell">
+                        <ul class="compact">
+                            <li>Fast, unpatented, 64-bit block</li>
+                            <li>Replaced by Twofish/AES</li>
+                        </ul>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="concept-cell">Cipher Modes</td>
+                    <td><span class="tech-cell">ECB, CBC, CTR, GCM</span></td>
+                    <td class="notes-cell">
+                        <ul class="compact">
+                            <li><b>ECB:</b> Insecure (patterns visible)</li>
+                            <li><b>CTR/GCM:</b> Converts block to stream</li>
+                        </ul>
+                    </td>
+                </tr>
+                <tr>
+                    <td rowspan="3" class="subcat-cell">Stream Ciphers</td>
+                    <td class="concept-cell">RC4</td>
+                    <td><span class="tech-cell">Byte-Oriented Keystream</span></td>
+                    <td class="notes-cell">
+                        <ul class="compact">
+                            <li>Used in WEP/SSL (Now heavily broken)</li>
+                            <li>Biased PRNG output</li>
+                        </ul>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="concept-cell">ChaCha20</td>
+                    <td><span class="tech-cell">ARX Network (Add-Rotate-XOR)</span></td>
+                    <td class="notes-cell">
+                        <ul class="compact">
+                            <li>Highly secure, fast in software</li>
+                            <li>Replaces RC4 in modern TLS</li>
+                        </ul>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="concept-cell">Salsa20</td>
+                    <td><span class="tech-cell">Hash-Based Keystream</span></td>
+                    <td class="notes-cell">
+                        <ul class="compact">
+                            <li>Predecessor to ChaCha20</li>
+                            <li>eSTREAM portfolio standard</li>
+                        </ul>
+                    </td>
+                </tr>
+                <tr>
+                    <td rowspan="6" class="cat-cell"><i class="fas fa-lock cat-icon"></i>Asymmetric-Key<br>(Public Key)</td>
+                    <td rowspan="2" class="subcat-cell">Integer Factorization</td>
+                    <td class="concept-cell">RSA Algorithm</td>
+                    <td><span class="tech-cell">n = p * q (Large Primes)</span></td>
+                    <td class="notes-cell">
+                        <ul class="compact">
+                            <li>Security relies on factoring difficulty</li>
+                            <li>Used for Key Exchange & Signatures</li>
+                        </ul>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="concept-cell">Rabin Cryptosystem</td>
+                    <td><span class="tech-cell">Modular Square Roots</span></td>
+                    <td class="notes-cell">
+                        <ul class="compact">
+                            <li>Provably as hard as factoring</li>
+                            <li>Produces 4 possible plaintexts</li>
+                        </ul>
+                    </td>
+                </tr>
+                <tr>
+                    <td rowspan="2" class="subcat-cell">Discrete Logarithm</td>
+                    <td class="concept-cell">Diffie-Hellman (DH)</td>
+                    <td><span class="tech-cell">g^ab mod p</span></td>
+                    <td class="notes-cell">
+                        <ul class="compact">
+                            <li>First public key exchange protocol</li>
+                            <li>Vulnerable to MITM without auth</li>
+                        </ul>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="concept-cell">ElGamal</td>
+                    <td><span class="tech-cell">Cyclic Group DL Problem</span></td>
+                    <td class="notes-cell">
+                        <ul class="compact">
+                            <li>Probabilistic encryption</li>
+                            <li>Ciphertext is 2x plaintext size</li>
+                        </ul>
+                    </td>
+                </tr>
+                <tr>
+                    <td rowspan="2" class="subcat-cell">Elliptic Curve (ECC)</td>
+                    <td class="concept-cell">ECDSA</td>
+                    <td><span class="tech-cell">y^2 = x^3 + ax + b</span></td>
+                    <td class="notes-cell">
+                        <ul class="compact">
+                            <li>Smaller keys (256-bit ECC ≈ 3072-bit RSA)</li>
+                            <li>Standard for Bitcoin/Web3 signatures</li>
+                        </ul>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="concept-cell">X25519 / Ed25519</td>
+                    <td><span class="tech-cell">Curve25519 (Montgomery Curve)</span></td>
+                    <td class="notes-cell">
+                        <ul class="compact">
+                            <li>High performance, side-channel resistant</li>
+                            <li>Modern standard for DH / Signatures</li>
+                        </ul>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+        <div class="footer">
+            <span>Cryptography Structured Mind Map Collection</span>
+            <span>Page 2 of 8</span>
+        </div>
+    </div>
+
+    <!-- PAGE 3: Cryptographic Primitives -->
+    <div class="a4-container page-3">
+        <div class="page-header">
+            <h1 class="page-title">3. Cryptographic Primitives</h1>
+            <div class="page-subtitle">Hashes, MACs, Signatures, and Random Number Generation</div>
+        </div>
+        <table>
+            <thead>
+                <tr>
+                    <th>Core Category</th>
+                    <th>Subcategory</th>
+                    <th>Concept</th>
+                    <th>Sub-Concept / Technique</th>
+                    <th>Key Notes / Keywords</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td rowspan="5" class="cat-cell"><i class="fas fa-hashtag cat-icon"></i>Hash Functions</td>
+                    <td rowspan="2" class="subcat-cell">MD Family</td>
+                    <td class="concept-cell">MD5</td>
+                    <td><span class="tech-cell">128-bit Output Digest</span></td>
+                    <td class="notes-cell">
+                        <ul class="compact">
+                            <li>Cryptographically <b>broken</b> (collisions)</li>
+                            <li>Used only for basic checksums now</li>
+                        </ul>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="concept-cell">MD6</td>
+                    <td><span class="tech-cell">Merkle Tree Structure</span></td>
+                    <td class="notes-cell">
+                        <ul class="compact">
+                            <li>Submitted for SHA-3, withdrawn</li>
+                            <li>Highly parallelizable</li>
+                        </ul>
+                    </td>
+                </tr>
+                <tr>
+                    <td rowspan="3" class="subcat-cell">SHA Family</td>
+                    <td class="concept-cell">SHA-1</td>
+                    <td><span class="tech-cell">160-bit Output (Broken)</span></td>
+                    <td class="notes-cell">
+                        <ul class="compact">
+                            <li>Shattered attack (2017) proved collisions</li>
+                            <li>Deprecated by NIST</li>
+                        </ul>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="concept-cell">SHA-2</td>
+                    <td><span class="tech-cell">SHA-256 / SHA-512</span></td>
+                    <td class="notes-cell">
+                        <ul class="compact">
+                            <li>Merkle-Damgård construction</li>
+                            <li>Current industry workhorse</li>
+                        </ul>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="concept-cell">SHA-3</td>
+                    <td><span class="tech-cell">Keccak (Sponge Construction)</span></td>
+                    <td class="notes-cell">
+                        <ul class="compact">
+                            <li>Absorbs data, squeezes output</li>
+                            <li>Resistant to length-extension attacks</li>
+                        </ul>
+                    </td>
+                </tr>
+                <tr>
+                    <td rowspan="4" class="cat-cell"><i class="fas fa-check-double cat-icon"></i>Message Auth.</td>
+                    <td rowspan="2" class="subcat-cell">MACs</td>
+                    <td class="concept-cell">HMAC</td>
+                    <td><span class="tech-cell">H(K XOR opad || H(K XOR ipad || M))</span></td>
+                    <td class="notes-cell">
+                        <ul class="compact">
+                            <li>Hash-based MAC (Provides Auth + Integrity)</li>
+                            <li>Immune to length extension</li>
+                        </ul>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="concept-cell">CMAC</td>
+                    <td><span class="tech-cell">Cipher-based MAC (CBC-MAC)</span></td>
+                    <td class="notes-cell">
+                        <ul class="compact">
+                            <li>Uses block ciphers (AES) instead of hashes</li>
+                        </ul>
+                    </td>
+                </tr>
+                <tr>
+                    <td rowspan="2" class="subcat-cell">Auth. Encryption (AEAD)</td>
+                    <td class="concept-cell">AES-GCM</td>
+                    <td><span class="tech-cell">Galois/Counter Mode</span></td>
+                    <td class="notes-cell">
+                        <ul class="compact">
+                            <li>Simultaneous encryption and authentication</li>
+                            <li>High parallel performance</li>
+                        </ul>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="concept-cell">ChaCha20-Poly1305</td>
+                    <td><span class="tech-cell">Stream AEAD Suite</span></td>
+                    <td class="notes-cell">
+                        <ul class="compact">
+                            <li>Mobile-friendly, timing-attack resistant</li>
+                        </ul>
+                    </td>
+                </tr>
+                <tr>
+                    <td rowspan="4" class="cat-cell"><i class="fas fa-dice cat-icon"></i>Random Number Generators</td>
+                    <td rowspan="2" class="subcat-cell">Generators (RNG)</td>
+                    <td class="concept-cell">TRNG</td>
+                    <td><span class="tech-cell">Hardware Entropy Sources</span></td>
+                    <td class="notes-cell">
+                        <ul class="compact">
+                            <li>Thermal noise, radioactive decay</li>
+                            <li>Non-deterministic, slow</li>
+                        </ul>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="concept-cell">PRNG</td>
+                    <td><span class="tech-cell">Deterministic Algorithm</span></td>
+                    <td class="notes-cell">
+                        <ul class="compact">
+                            <li>Seed-based generation (e.g., Mersenne Twister)</li>
+                            <li><b>Not</b> safe for cryptography</li>
+                        </ul>
+                    </td>
+                </tr>
+                <tr>
+                    <td rowspan="2" class="subcat-cell">Cryptographic</td>
+                    <td class="concept-cell">CSPRNG</td>
+                    <td><span class="tech-cell">/dev/urandom / CryptGenRandom</span></td>
+                    <td class="notes-cell">
+                        <ul class="compact">
+                            <li>PRNG that passes next-bit test</li>
+                            <li>Used for key generation & nonces</li>
+                        </ul>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="concept-cell">KDF</td>
+                    <td><span class="tech-cell">HKDF / PBKDF2 / Argon2</span></td>
+                    <td class="notes-cell">
+                        <ul class="compact">
+                            <li>Derives keys from master secrets/passwords</li>
+                            <li>Uses salting & stretching (iterations)</li>
+                        </ul>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+        <div class="footer">
+            <span>Cryptography Structured Mind Map Collection</span>
+            <span>Page 3 of 8</span>
+        </div>
+    </div>
+
+    <!-- PAGE 4: Cryptographic Protocols -->
+    <div class="a4-container page-4">
+        <div class="page-header">
+            <h1 class="page-title">4. Cryptographic Protocols</h1>
+            <div class="page-subtitle">Network Security, Transport Layers, and Authentication</div>
+        </div>
+        <table>
+            <thead>
+                <tr>
+                    <th>Core Category</th>
+                    <th>Subcategory</th>
+                    <th>Concept</th>
+                    <th>Sub-Concept / Technique</th>
+                    <th>Key Notes / Keywords</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td rowspan="5" class="cat-cell"><i class="fas fa-network-wired cat-icon"></i>Network & Transport</td>
+                    <td rowspan="2" class="subcat-cell">IPsec (Layer 3)</td>
+                    <td class="concept-cell">AH (Auth Header)</td>
+                    <td><span class="tech-cell">Protocol 51 (Integrity Only)</span></td>
+                    <td class="notes-cell">
+                        <ul class="compact">
+                            <li>Protects IP header and payload</li>
+                            <li>No encryption (data visible)</li>
+                        </ul>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="concept-cell">ESP (Encapsulating Payload)</td>
+                    <td><span class="tech-cell">Protocol 50 (Confidentiality)</span></td>
+                    <td class="notes-cell">
+                        <ul class="compact">
+                            <li>Encrypts payload (Transport/Tunnel modes)</li>
+                            <li>Uses IKE for key exchange</li>
+                        </ul>
+                    </td>
+                </tr>
+                <tr>
+                    <td rowspan="3" class="subcat-cell">SSL/TLS (Layer 4)</td>
+                    <td class="concept-cell">Handshake Protocol</td>
+                    <td><span class="tech-cell">Asymmetric Key Exchange</span></td>
+                    <td class="notes-cell">
+                        <ul class="compact">
+                            <li>Server cert validation (X.509)</li>
+                            <li>Establishes Master Secret</li>
+                        </ul>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="concept-cell">Record Protocol</td>
+                    <td><span class="tech-cell">Symmetric Tunneling</span></td>
+                    <td class="notes-cell">
+                        <ul class="compact">
+                            <li>Fragments, compresses, MACs, encrypts</li>
+                        </ul>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="concept-cell">TLS 1.3 Upgrades</td>
+                    <td><span class="tech-cell">Perfect Forward Secrecy (PFS)</span></td>
+                    <td class="notes-cell">
+                        <ul class="compact">
+                            <li>Removes weak ciphers (RSA kex, MD5)</li>
+                            <li>1-RTT Handshake (Faster)</li>
+                        </ul>
+                    </td>
+                </tr>
+                <tr>
+                    <td rowspan="4" class="cat-cell"><i class="fas fa-layer-group cat-icon"></i>Application Layer</td>
+                    <td rowspan="2" class="subcat-cell">Secure Email</td>
+                    <td class="concept-cell">PGP (Pretty Good Privacy)</td>
+                    <td><span class="tech-cell">Web of Trust Topology</span></td>
+                    <td class="notes-cell">
+                        <ul class="compact">
+                            <li>Decentralized key validation</li>
+                            <li>Symmetric msg encryption + Asymmetric key wrap</li>
+                        </ul>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="concept-cell">S/MIME</td>
+                    <td><span class="tech-cell">PKI-based Email Security</span></td>
+                    <td class="notes-cell">
+                        <ul class="compact">
+                            <li>Relies on central CAs for X.509 certs</li>
+                            <li>Native corporate email standard</li>
+                        </ul>
+                    </td>
+                </tr>
+                <tr>
+                    <td rowspan="2" class="subcat-cell">Remote & Web</td>
+                    <td class="concept-cell">SSH (Secure Shell)</td>
+                    <td><span class="tech-cell">TCP Port 22 Tunneling</span></td>
+                    <td class="notes-cell">
+                        <ul class="compact">
+                            <li>Replaces Telnet</li>
+                            <li>Pubkey auth to prevent brute force</li>
+                        </ul>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="concept-cell">HTTPS / HSTS</td>
+                    <td><span class="tech-cell">HTTP over TLS</span></td>
+                    <td class="notes-cell">
+                        <ul class="compact">
+                            <li>HSTS enforces HTTPS-only connections</li>
+                            <li>Prevents SSL stripping attacks</li>
+                        </ul>
+                    </td>
+                </tr>
+                <tr>
+                    <td rowspan="4" class="cat-cell"><i class="fas fa-id-card cat-icon"></i>Identity & Auth</td>
+                    <td rowspan="2" class="subcat-cell">Centralized</td>
+                    <td class="concept-cell">Kerberos</td>
+                    <td><span class="tech-cell">KDC / TGT (Tickets)</span></td>
+                    <td class="notes-cell">
+                        <ul class="compact">
+                            <li>Symmetric-key, prevents replay (timestamps)</li>
+                            <li>Default in Windows Active Directory</li>
+                        </ul>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="concept-cell">RADIUS</td>
+                    <td><span class="tech-cell">AAA Protocol (UDP)</span></td>
+                    <td class="notes-cell">
+                        <ul class="compact">
+                            <li>Network access control (Wi-Fi, VPNs)</li>
+                            <li>Only encrypts password, not full payload</li>
+                        </ul>
+                    </td>
+                </tr>
+                <tr>
+                    <td rowspan="2" class="subcat-cell">Federated Web</td>
+                    <td class="concept-cell">SAML</td>
+                    <td><span class="tech-cell">XML-based SSO</span></td>
+                    <td class="notes-cell">
+                        <ul class="compact">
+                            <li>Enterprise Identity Provider to Service Provider</li>
+                        </ul>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="concept-cell">OAuth 2.0 / OIDC</td>
+                    <td><span class="tech-cell">Token-based (JWT)</span></td>
+                    <td class="notes-cell">
+                        <ul class="compact">
+                            <li>OAuth: Authorization (Delegated access)</li>
+                            <li>OIDC: Authentication layer on OAuth</li>
+                        </ul>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+        <div class="footer">
+            <span>Cryptography Structured Mind Map Collection</span>
+            <span>Page 4 of 8</span>
+        </div>
+    </div>
+
+    <!-- PAGE 5: Cryptanalysis -->
+    <div class="a4-container page-5">
+        <div class="page-header">
+            <h1 class="page-title">5. Cryptanalysis</h1>
+            <div class="page-subtitle">Attack Vectors, Mathematical Breaks, and Vulnerabilities</div>
+        </div>
+        <table>
+            <thead>
+                <tr>
+                    <th>Core Category</th>
+                    <th>Subcategory</th>
+                    <th>Concept</th>
+                    <th>Sub-Concept / Technique</th>
+                    <th>Key Notes / Keywords</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td rowspan="5" class="cat-cell"><i class="fas fa-bug cat-icon"></i>Mathematical Attacks</td>
+                    <td rowspan="2" class="subcat-cell">Symmetric Analysis</td>
+                    <td class="concept-cell">Differential Cryptanalysis</td>
+                    <td><span class="tech-cell">Chosen-Plaintext Attack (CPA)</span></td>
+                    <td class="notes-cell">
+                        <ul class="compact">
+                            <li>Tracks how input differences affect outputs</li>
+                            <li>Targets Block Ciphers (DES substitution boxes)</li>
+                        </ul>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="concept-cell">Linear Cryptanalysis</td>
+                    <td><span class="tech-cell">Known-Plaintext Attack (KPA)</span></td>
+                    <td class="notes-cell">
+                        <ul class="compact">
+                            <li>Finds linear approximations to cipher action</li>
+                            <li>Needs massive amounts of plaintext pairs</li>
+                        </ul>
+                    </td>
+                </tr>
+                <tr>
+                    <td rowspan="3" class="subcat-cell">Asymmetric Breaks</td>
+                    <td class="concept-cell">GNFS (Factoring)</td>
+                    <td><span class="tech-cell">General Number Field Sieve</span></td>
+                    <td class="notes-cell">
+                        <ul class="compact">
+                            <li>Fastest classical algorithm for breaking RSA</li>
+                            <li>Sub-exponential time complexity</li>
+                        </ul>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="concept-cell">Pollard's Rho</td>
+                    <td><span class="tech-cell">DLOG Target Algorithm</span></td>
+                    <td class="notes-cell">
+                        <ul class="compact">
+                            <li>Solves discrete logarithms (targets ECC)</li>
+                            <li>Based on birthday paradox</li>
+                        </ul>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="concept-cell">Shor's Algorithm</td>
+                    <td><span class="tech-cell">Quantum Polynomial Time</span></td>
+                    <td class="notes-cell">
+                        <ul class="compact">
+                            <li>Theoretically breaks RSA, DH, ECC instantly</li>
+                            <li>Requires large-scale error-corrected QPU</li>
+                        </ul>
+                    </td>
+                </tr>
+                <tr>
+                    <td rowspan="4" class="cat-cell"><i class="fas fa-microchip cat-icon"></i>Implementation Flaws</td>
+                    <td rowspan="2" class="subcat-cell">Side-Channel (Passive)</td>
+                    <td class="concept-cell">Timing Attacks</td>
+                    <td><span class="tech-cell">Execution Time Variance</span></td>
+                    <td class="notes-cell">
+                        <ul class="compact">
+                            <li>Exploits branches based on secret keys</li>
+                            <li>Mitigated by constant-time programming</li>
+                        </ul>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="concept-cell">Power Analysis (SPA/DPA)</td>
+                    <td><span class="tech-cell">Oscilloscope Monitoring</span></td>
+                    <td class="notes-cell">
+                        <ul class="compact">
+                            <li>Reads CPU power draw during crypto ops</li>
+                            <li>Extracts keys from smartcards/IoT</li>
+                        </ul>
+                    </td>
+                </tr>
+                <tr>
+                    <td rowspan="2" class="subcat-cell">Fault Injection (Active)</td>
+                    <td class="concept-cell">Glitching</td>
+                    <td><span class="tech-cell">Voltage / Clock Spikes</span></td>
+                    <td class="notes-cell">
+                        <ul class="compact">
+                            <li>Forces CPU to skip instructions (e.g., auth check)</li>
+                        </ul>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="concept-cell">Rowhammer / Cache</td>
+                    <td><span class="tech-cell">Hardware-Level Bleed</span></td>
+                    <td class="notes-cell">
+                        <ul class="compact">
+                            <li>Meltdown/Spectre type side-channels</li>
+                            <li>Cross-VM cryptographic key extraction</li>
+                        </ul>
+                    </td>
+                </tr>
+                <tr>
+                    <td rowspan="4" class="cat-cell"><i class="fas fa-shield-virus cat-icon"></i>Other Vectors</td>
+                    <td rowspan="2" class="subcat-cell">Hash Vulnerabilities</td>
+                    <td class="concept-cell">Birthday Attack</td>
+                    <td><span class="tech-cell">Probability of Collisions</span></td>
+                    <td class="notes-cell">
+                        <ul class="compact">
+                            <li>Collisions found in $2^{n/2}$ operations</li>
+                            <li>Requires doubling hash length for safety</li>
+                        </ul>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="concept-cell">Length Extension</td>
+                    <td><span class="tech-cell">H(M1 || M2) Exploitation</span></td>
+                    <td class="notes-cell">
+                        <ul class="compact">
+                            <li>Attacker appends data to MAC without key</li>
+                            <li>Affects MD5/SHA1/SHA2 (Fix: HMAC / SHA3)</li>
+                        </ul>
+                    </td>
+                </tr>
+                <tr>
+                    <td rowspan="2" class="subcat-cell">Classical Analysis</td>
+                    <td class="concept-cell">Frequency Analysis</td>
+                    <td><span class="tech-cell">Statistical Letter Counting</span></td>
+                    <td class="notes-cell">
+                        <ul class="compact">
+                            <li>Breaks Monoalphabetic substitution</li>
+                            <li>'E' is most common in English (12.7%)</li>
+                        </ul>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="concept-cell">Kasiski Examination</td>
+                    <td><span class="tech-cell">Repeating N-Gram Spacing</span></td>
+                    <td class="notes-cell">
+                        <ul class="compact">
+                            <li>Finds the key length of Vigenère ciphers</li>
+                            <li>GCD of distances between repeated patterns</li>
+                        </ul>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+        <div class="footer">
+            <span>Cryptography Structured Mind Map Collection</span>
+            <span>Page 5 of 8</span>
+        </div>
+    </div>
+
+    <!-- PAGE 6: Applied Cryptography -->
+    <div class="a4-container page-6">
+        <div class="page-header">
+            <h1 class="page-title">6. Applied Cryptography</h1>
+            <div class="page-subtitle">Real-World Deployments, Storage, and Hardware Security</div>
+        </div>
+        <table>
+            <thead>
+                <tr>
+                    <th>Core Category</th>
+                    <th>Subcategory</th>
+                    <th>Concept</th>
+                    <th>Sub-Concept / Technique</th>
+                    <th>Key Notes / Keywords</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td rowspan="4" class="cat-cell"><i class="fas fa-sitemap cat-icon"></i>Key Management</td>
+                    <td rowspan="2" class="subcat-cell">Public Key Infra (PKI)</td>
+                    <td class="concept-cell">Certificate Authorities (CAs)</td>
+                    <td><span class="tech-cell">X.509 Trust Anchors</span></td>
+                    <td class="notes-cell">
+                        <ul class="compact">
+                            <li>Root CA -> Intermediate CA -> Leaf Cert</li>
+                            <li>Binds identity to a public key</li>
+                        </ul>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="concept-cell">Revocation Mechanisms</td>
+                    <td><span class="tech-cell">CRL / OCSP</span></td>
+                    <td class="notes-cell">
+                        <ul class="compact">
+                            <li>CRL: Static list of bad certs (slow)</li>
+                            <li>OCSP: Real-time status checking</li>
+                        </ul>
+                    </td>
+                </tr>
+                <tr>
+                    <td rowspan="2" class="subcat-cell">Hardware Storage</td>
+                    <td class="concept-cell">HSM (Hardware Sec Module)</td>
+                    <td><span class="tech-cell">Tamper-Proof Appliance</span></td>
+                    <td class="notes-cell">
+                        <ul class="compact">
+                            <li>Generates, stores, manages keys securely</li>
+                            <li>Used by Banks & CAs (FIPS 140-2 L3/4)</li>
+                        </ul>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="concept-cell">TPM (Trusted Platform Module)</td>
+                    <td><span class="tech-cell">Motherboard Cryptochip</span></td>
+                    <td class="notes-cell">
+                        <ul class="compact">
+                            <li>Secure boot, disk encryption keys</li>
+                            <li>Binds keys to specific hardware state</li>
+                        </ul>
+                    </td>
+                </tr>
+                <tr>
+                    <td rowspan="4" class="cat-cell"><i class="fas fa-database cat-icon"></i>Data Security</td>
+                    <td rowspan="2" class="subcat-cell">Data at Rest</td>
+                    <td class="concept-cell">FDE (Full Disk Encryption)</td>
+                    <td><span class="tech-cell">BitLocker / LUKS / FileVault</span></td>
+                    <td class="notes-cell">
+                        <ul class="compact">
+                            <li>Encrypts entire volume block-by-block</li>
+                            <li>Usually AES-XTS mode (resists manipulation)</li>
+                        </ul>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="concept-cell">TDE (Transparent Data Enc)</td>
+                    <td><span class="tech-cell">Database-Level Encryption</span></td>
+                    <td class="notes-cell">
+                        <ul class="compact">
+                            <li>Encrypts SQL data files automatically</li>
+                            <li>Protects against media theft, not SQLi</li>
+                        </ul>
+                    </td>
+                </tr>
+                <tr>
+                    <td rowspan="2" class="subcat-cell">Data in Use</td>
+                    <td class="concept-cell">Secure Enclaves (TEE)</td>
+                    <td><span class="tech-cell">Intel SGX / ARM TrustZone</span></td>
+                    <td class="notes-cell">
+                        <ul class="compact">
+                            <li>Isolated memory regions (unreadable by OS)</li>
+                            <li>Protects data during processing</li>
+                        </ul>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="concept-cell">Format-Preserving Enc.</td>
+                    <td><span class="tech-cell">FPE (FF1/FF3 modes)</span></td>
+                    <td class="notes-cell">
+                        <ul class="compact">
+                            <li>Ciphertext format matches plaintext</li>
+                            <li>e.g., 16-digit CC num encrypts to 16 digits</li>
+                        </ul>
+                    </td>
+                </tr>
+                <tr>
+                    <td rowspan="5" class="cat-cell"><i class="fab fa-bitcoin cat-icon"></i>Web3 & Privacy</td>
+                    <td rowspan="3" class="subcat-cell">Blockchain Tech</td>
+                    <td class="concept-cell">Hashcash (PoW)</td>
+                    <td><span class="tech-cell">Partial Hash Inversion</span></td>
+                    <td class="notes-cell">
+                        <ul class="compact">
+                            <li>Requires CPU effort to find specific hash prefix</li>
+                            <li>Prevents spam, forms Bitcoin consensus</li>
+                        </ul>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="concept-cell">Merkle Trees</td>
+                    <td><span class="tech-cell">Hash Trees</span></td>
+                    <td class="notes-cell">
+                        <ul class="compact">
+                            <li>Efficient, secure verification of large data</li>
+                            <li>Forms block architecture</li>
+                        </ul>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="concept-cell">HD Wallets</td>
+                    <td><span class="tech-cell">BIP39 (Seed Phrases)</span></td>
+                    <td class="notes-cell">
+                        <ul class="compact">
+                            <li>12/24 words mapped to master private key</li>
+                            <li>Hierarchical Deterministic key generation</li>
+                        </ul>
+                    </td>
+                </tr>
+                <tr>
+                    <td rowspan="2" class="subcat-cell">Anonymity Nets</td>
+                    <td class="concept-cell">Mix Networks</td>
+                    <td><span class="tech-cell">Onion Routing (Tor)</span></td>
+                    <td class="notes-cell">
+                        <ul class="compact">
+                            <li>Multi-layered encryption via nodes</li>
+                            <li>Hides metadata/origin, not just content</li>
+                        </ul>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="concept-cell">Ring Signatures</td>
+                    <td><span class="tech-cell">Group Anonymity</span></td>
+                    <td class="notes-cell">
+                        <ul class="compact">
+                            <li>Proves 1 of N users signed, but not who</li>
+                            <li>Core privacy tech behind Monero</li>
+                        </ul>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+        <div class="footer">
+            <span>Cryptography Structured Mind Map Collection</span>
+            <span>Page 6 of 8</span>
+        </div>
+    </div>
+
+    <!-- PAGE 7: Advanced / Emerging Cryptography -->
+    <div class="a4-container page-7">
+        <div class="page-header">
+            <h1 class="page-title">7. Advanced & Emerging Cryptography</h1>
+            <div class="page-subtitle">Post-Quantum, Homomorphic, and Multi-Party Paradigms</div>
+        </div>
+        <table>
+            <thead>
+                <tr>
+                    <th>Core Category</th>
+                    <th>Subcategory</th>
+                    <th>Concept</th>
+                    <th>Sub-Concept / Technique</th>
+                    <th>Key Notes / Keywords</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td rowspan="6" class="cat-cell"><i class="fas fa-atom cat-icon"></i>Post-Quantum (PQC)</td>
+                    <td rowspan="3" class="subcat-cell">Lattice-Based</td>
+                    <td class="concept-cell">LWE (Learning With Errors)</td>
+                    <td><span class="tech-cell">Vector/Matrix Addition + Noise</span></td>
+                    <td class="notes-cell">
+                        <ul class="compact">
+                            <li>NP-hard foundation for PQC</li>
+                            <li>Resistant to Shor's Algorithm</li>
+                        </ul>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="concept-cell">Kyber (ML-KEM)</td>
+                    <td><span class="tech-cell">Key Encapsulation Mechanism</span></td>
+                    <td class="notes-cell">
+                        <ul class="compact">
+                            <li>NIST standardized PQC key exchange</li>
+                            <li>Replaces DH/ECDH</li>
+                        </ul>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="concept-cell">Dilithium (ML-DSA)</td>
+                    <td><span class="tech-cell">Fiat-Shamir with Aborts</span></td>
+                    <td class="notes-cell">
+                        <ul class="compact">
+                            <li>NIST standardized PQC Digital Signature</li>
+                            <li>Replaces RSA/ECDSA</li>
+                        </ul>
+                    </td>
+                </tr>
+                <tr>
+                    <td rowspan="3" class="subcat-cell">Alternative Families</td>
+                    <td class="concept-cell">Hash-Based (SPHINCS+)</td>
+                    <td><span class="tech-cell">Merkle/Lamport Signatures</span></td>
+                    <td class="notes-cell">
+                        <ul class="compact">
+                            <li>Stateless, extremely conservative security</li>
+                            <li>Large signature sizes</li>
+                        </ul>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="concept-cell">Code-Based</td>
+                    <td><span class="tech-cell">McEliece System</span></td>
+                    <td class="notes-cell">
+                        <ul class="compact">
+                            <li>Based on Goppa codes (error correction)</li>
+                            <li>Massive public keys (1MB+)</li>
+                        </ul>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="concept-cell">Isogeny-Based</td>
+                    <td><span class="tech-cell">Supersingular Elliptic Curves</span></td>
+                    <td class="notes-cell">
+                        <ul class="compact">
+                            <li>Small keys, but complex math (CSIDH)</li>
+                            <li>Previous candidate (SIKE) was broken in 2022</li>
+                        </ul>
+                    </td>
+                </tr>
+                <tr>
+                    <td rowspan="4" class="cat-cell"><i class="fas fa-infinity cat-icon"></i>Homomorphic Enc (HE)</td>
+                    <td rowspan="2" class="subcat-cell">Partial/Somewhat</td>
+                    <td class="concept-cell">PHE (Partial)</td>
+                    <td><span class="tech-cell">RSA (Mult) / Paillier (Add)</span></td>
+                    <td class="notes-cell">
+                        <ul class="compact">
+                            <li>Supports ONLY addition OR multiplication</li>
+                            <li>Used in e-voting protocols</li>
+                        </ul>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="concept-cell">SWHE (Somewhat)</td>
+                    <td><span class="tech-cell">Limited depth circuits</span></td>
+                    <td class="notes-cell">
+                        <ul class="compact">
+                            <li>Both Ops, but "noise" grows per operation</li>
+                            <li>Fails after a few computation layers</li>
+                        </ul>
+                    </td>
+                </tr>
+                <tr>
+                    <td rowspan="2" class="subcat-cell">Fully Homomorphic</td>
+                    <td class="concept-cell">Bootstrapping (Gentry's)</td>
+                    <td><span class="tech-cell">Noise Reduction Paradigm</span></td>
+                    <td class="notes-cell">
+                        <ul class="compact">
+                            <li>Evaluates decryption circuit homomorphically</li>
+                            <li>Resets noise, allowing infinite operations</li>
+                        </ul>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="concept-cell">Modern Schemes</td>
+                    <td><span class="tech-cell">BGV / BFV / CKKS</span></td>
+                    <td class="notes-cell">
+                        <ul class="compact">
+                            <li>CKKS allows real-number approximate arithmetic</li>
+                            <li>Used for secure cloud AI/ML processing</li>
+                        </ul>
+                    </td>
+                </tr>
+                <tr>
+                    <td rowspan="3" class="cat-cell"><i class="fas fa-users-cog cat-icon"></i>Advanced Protocols</td>
+                    <td rowspan="2" class="subcat-cell">MPC (Multi-Party)</td>
+                    <td class="concept-cell">Shamir's Secret Sharing</td>
+                    <td><span class="tech-cell">Polynomial Interpolation</span></td>
+                    <td class="notes-cell">
+                        <ul class="compact">
+                            <li>Split secret into N shares; requires K to reconstruct</li>
+                        </ul>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="concept-cell">Yao's Garbled Circuits</td>
+                    <td><span class="tech-cell">Secure 2-Party Computation</span></td>
+                    <td class="notes-cell">
+                        <ul class="compact">
+                            <li>Alice & Bob compute f(x,y) without revealing inputs</li>
+                        </ul>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="subcat-cell">Zero-Knowledge (ZKP)</td>
+                    <td class="concept-cell">zk-SNARKs / STARKs</td>
+                    <td><span class="tech-cell">Non-Interactive Proofs</span></td>
+                    <td class="notes-cell">
+                        <ul class="compact">
+                            <li>Prove statement true without revealing underlying data</li>
+                            <li>SNARKs require trusted setup; STARKs don't</li>
+                        </ul>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+        <div class="footer">
+            <span>Cryptography Structured Mind Map Collection</span>
+            <span>Page 7 of 8</span>
+        </div>
+    </div>
+
+    <!-- PAGE 8: Mathematical Foundations -->
+    <div class="a4-container page-8">
+        <div class="page-header">
+            <h1 class="page-title">8. Mathematical Foundations</h1>
+            <div class="page-subtitle">Number Theory, Algebra, and Complexity Paradigms</div>
+        </div>
+        <table>
+            <thead>
+                <tr>
+                    <th>Core Category</th>
+                    <th>Subcategory</th>
+                    <th>Concept</th>
+                    <th>Sub-Concept / Technique</th>
+                    <th>Key Notes / Keywords</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td rowspan="5" class="cat-cell"><i class="fas fa-square-root-alt cat-icon"></i>Number Theory</td>
+                    <td rowspan="3" class="subcat-cell">Primes & Factorization</td>
+                    <td class="concept-cell">Prime Number Theorem</td>
+                    <td><span class="tech-cell">Distribution of Primes</span></td>
+                    <td class="notes-cell">
+                        <ul class="compact">
+                            <li>Density of primes near N is approx 1/ln(N)</li>
+                            <li>Ensures enough primes exist for keygen</li>
+                        </ul>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="concept-cell">Euler's Totient Φ(n)</td>
+                    <td><span class="tech-cell">Φ(p*q) = (p-1)*(q-1)</span></td>
+                    <td class="notes-cell">
+                        <ul class="compact">
+                            <li>Counts integers coprime to n</li>
+                            <li>Core engine of RSA public/private key relation</li>
+                        </ul>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="concept-cell">Fermat's Little Theorem</td>
+                    <td><span class="tech-cell">a^(p-1) ≡ 1 (mod p)</span></td>
+                    <td class="notes-cell">
+                        <ul class="compact">
+                            <li>Basis for primality testing (Miller-Rabin)</li>
+                        </ul>
+                    </td>
+                </tr>
+                <tr>
+                    <td rowspan="2" class="subcat-cell">Modular Arithmetic</td>
+                    <td class="concept-cell">Euclidean Algorithm</td>
+                    <td><span class="tech-cell">GCD(a,b) & Ext. Euclidean</span></td>
+                    <td class="notes-cell">
+                        <ul class="compact">
+                            <li>Finds Greatest Common Divisor efficiently</li>
+                            <li>Extended version finds modular inverses (RSA 'd')</li>
+                        </ul>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="concept-cell">Chinese Remainder Thm</td>
+                    <td><span class="tech-cell">CRT Optimization</span></td>
+                    <td class="notes-cell">
+                        <ul class="compact">
+                            <li>Solves systems of congruences</li>
+                            <li>Speeds up RSA decryption by 4x</li>
+                        </ul>
+                    </td>
+                </tr>
+                <tr>
+                    <td rowspan="4" class="cat-cell"><i class="fas fa-shapes cat-icon"></i>Abstract Algebra</td>
+                    <td rowspan="2" class="subcat-cell">Algebraic Structures</td>
+                    <td class="concept-cell">Groups & Rings</td>
+                    <td><span class="tech-cell">Closure, Assoc, Identity, Inv</span></td>
+                    <td class="notes-cell">
+                        <ul class="compact">
+                            <li>Crypto relies on finite cyclic groups (DH, ElGamal)</li>
+                        </ul>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="concept-cell">Galois Fields GF(p^k)</td>
+                    <td><span class="tech-cell">Finite Fields (GF(2^8))</span></td>
+                    <td class="notes-cell">
+                        <ul class="compact">
+                            <li>Arithmetic bounds stay within bit length</li>
+                            <li>Fundamental to AES Byte Substitution (S-Box)</li>
+                        </ul>
+                    </td>
+                </tr>
+                <tr>
+                    <td rowspan="2" class="subcat-cell">Elliptic Curves</td>
+                    <td class="concept-cell">Weierstrass Equation</td>
+                    <td><span class="tech-cell">y^2 = x^3 + ax + b (mod p)</span></td>
+                    <td class="notes-cell">
+                        <ul class="compact">
+                            <li>Defines the set of points forming the group</li>
+                            <li>Symmetric over the x-axis</li>
+                        </ul>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="concept-cell">Point Operations</td>
+                    <td><span class="tech-cell">Point Addition / Doubling</span></td>
+                    <td class="notes-cell">
+                        <ul class="compact">
+                            <li>Geometrically drawing lines through curve points</li>
+                            <li>Forms basis of ECC scalar multiplication (k*P)</li>
+                        </ul>
+                    </td>
+                </tr>
+                <tr>
+                    <td rowspan="4" class="cat-cell"><i class="fas fa-brain cat-icon"></i>Theory of Comp. & Info</td>
+                    <td rowspan="2" class="subcat-cell">Complexity Classes</td>
+                    <td class="concept-cell">P vs NP</td>
+                    <td><span class="tech-cell">Polynomial vs Non-Deterministic</span></td>
+                    <td class="notes-cell">
+                        <ul class="compact">
+                            <li>Crypto requires problems in NP but NOT in P</li>
+                            <li>P=NP would break all asymmetric cryptography</li>
+                        </ul>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="concept-cell">One-Way Functions</td>
+                    <td><span class="tech-cell">f(x) easy, f^-1(y) hard</span></td>
+                    <td class="notes-cell">
+                        <ul class="compact">
+                            <li>Theoretical bedrock of crypto (Hashes, PRNGs)</li>
+                            <li>Existence is unproven, but widely assumed</li>
+                        </ul>
+                    </td>
+                </tr>
+                <tr>
+                    <td rowspan="2" class="subcat-cell">Information Theory</td>
+                    <td class="concept-cell">Shannon Entropy</td>
+                    <td><span class="tech-cell">H(X) = -Σ P(x) log2 P(x)</span></td>
+                    <td class="notes-cell">
+                        <ul class="compact">
+                            <li>Measures unpredictability/randomness in bits</li>
+                            <li>High entropy required for cryptographic keys</li>
+                        </ul>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="concept-cell">Perfect Secrecy</td>
+                    <td><span class="tech-cell">P(M|C) = P(M)</span></td>
+                    <td class="notes-cell">
+                        <ul class="compact">
+                            <li>Ciphertext reveals zero information about plaintext</li>
+                            <li>Mathematically proven by Claude Shannon (OTP)</li>
+                        </ul>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+        <div class="footer">
+            <span>Cryptography Structured Mind Map Collection</span>
+            <span>Page 8 of 8</span>
+        </div>
+    </div>
+
+</body>
+</html>
